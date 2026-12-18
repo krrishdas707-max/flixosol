@@ -440,6 +440,54 @@ body.crew-modal-open{overflow:hidden!important}
 @media(max-width:760px){.crew-actions{gap:10px}.crew-instagram{font-size:8px;letter-spacing:.04em}.crew-actions .crew-more{font-size:8px}}
 @media(max-width:380px){.crew-actions{gap:8px}.crew-instagram{font-size:7px;letter-spacing:0}}
 
+
+/* Hero action pair */
+.heroActions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+.heroActions .creatorsBtn{margin-top:0}
+.discoverProjectsBtn{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:15px 21px;border:1px solid rgba(244,238,226,.68);color:#f4eee2;text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:600;background:rgba(12,12,12,.28);backdrop-filter:blur(9px);transition:background .25s,border-color .25s,transform .25s}
+.discoverProjectsBtn:hover{background:rgba(198,163,106,.16);border-color:#c6a36a;transform:translateY(-2px)}
+.discoverProjectsBtn span{font-size:15px;line-height:1}
+@media(max-width:560px){.heroActions{align-items:stretch;flex-direction:column;width:min(100%,280px)}.heroActions a{width:100%;box-sizing:border-box}}
+
+
+/* Discover Our Projects — cinematic shimmer + breathing accent */
+.discoverProjectsBtn{
+  position:relative;isolation:isolate;overflow:hidden;
+  border-color:rgba(228,201,154,.78);
+  box-shadow:0 0 0 0 rgba(198,163,106,0);
+  animation:discoverPulse 3.2s ease-in-out infinite;
+}
+.discoverProjectsBtn:before{
+  content:"";position:absolute;inset:-2px;z-index:-1;
+  background:linear-gradient(112deg,transparent 0%,transparent 35%,rgba(238,213,169,.30) 48%,rgba(255,255,255,.10) 53%,transparent 66%,transparent 100%);
+  transform:translateX(-130%);animation:discoverShimmer 4.2s ease-in-out infinite;
+  pointer-events:none;
+}
+.discoverProjectsBtn span{
+  display:inline-block;transform:translate(0,0);
+  animation:discoverArrow 1.8s ease-in-out infinite;
+}
+.discoverProjectsBtn:hover{
+  background:rgba(198,163,106,.23);border-color:#e4c99a;
+  transform:translateY(-3px);box-shadow:0 10px 34px rgba(198,163,106,.18);
+}
+.discoverProjectsBtn:hover:before{animation-duration:1.1s}
+@keyframes discoverShimmer{
+  0%,18%{transform:translateX(-130%)}
+  58%,100%{transform:translateX(130%)}
+}
+@keyframes discoverArrow{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(3px,-3px)}
+}
+@keyframes discoverPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(198,163,106,0)}
+  50%{box-shadow:0 0 0 4px rgba(198,163,106,.07)}
+}
+@media(prefers-reduced-motion:reduce){
+  .discoverProjectsBtn,.discoverProjectsBtn:before,.discoverProjectsBtn span{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -447,7 +495,7 @@ body.crew-modal-open{overflow:hidden!important}
   <a class="logo" href="#"><span class="flixo">flixo</span><span class="sol">sol</span></a>
   <div class="navlinks" id="navMenu">
     <a href="https://about-us-kappa-eight.vercel.app/" target="_blank" rel="noopener noreferrer">About Us</a>
-    <a href="#work">Work</a>
+    <a href="https://flixolibrary.vercel.app/">Work</a>
     <a href="#method">Method</a>
     <a href="#casting">Casting</a>
   </div>
@@ -465,7 +513,10 @@ body.crew-modal-open{overflow:hidden!important}
 <div class="kicker">Independent visual storytellers / Silchar</div>
 <div class="heroContent">
   <h1>MAKE<br>IT FEEL.</h1>
-  <a href="#casting" class="creatorsBtn">Register Now <span>↘</span></a>
+  <div class="heroActions">
+    <a href="#casting" class="creatorsBtn">Register Now <span>↘</span></a>
+    <a href="https://flixolibrary.vercel.app/" class="discoverProjectsBtn">Discover Our Projects <span>↗</span></a>
+  </div>
 </div>
 <p class="heroSub">We make stories, short films and social films that don't look like they were made by teenagers.</p>
 </div>
